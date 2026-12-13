@@ -1,0 +1,19 @@
+{
+  "fields": {
+    "Score": 95,
+    "Passed": true,
+    "Report": "https://example.com/report/123",
+    "Checked at": "2026-12-13T14:00:00+01:00",
+    "Review date": "2026-12-16",
+    "Contact": "person@example.com",
+    "Reference": "550e8400-e29b-41d4-a716-446655440000",
+    "Start time": "14:30:00",
+    "Elapsed": "PT32M",
+    "Accent": "#336699",
+    "Address": "192.0.2.1",
+    "Notes": "The mobile check passed after reducing the initial page download size.",
+    "Details": "Initial download reduced.\nMobile check passed.",
+    "Tags": ["mobile", "performance"],
+    "Reviewer": null
+  }
+}

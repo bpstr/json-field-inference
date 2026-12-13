@@ -1,0 +1,621 @@
+{
+  "profile": "jfi-core/0.1",
+  "description": "Core profile conformance examples for JSON Field Inference. Decode each inputJson with a faithful caller decoder or the optional adapter under test, then classify without changing the supplied value.",
+  "notes": [
+    "These fixtures are a starting suite, not exhaustive proof of conformance.",
+    "The fieldsetCases section tests an optional strict JSON-text adapter. A classifier over already decoded values is not required to provide a decoder or recover information lost by an earlier decoder.",
+    "Classifications are independent of locale, timezone, field labels, prior values, and network availability.",
+    "The expected labels arrays denote sets of exact strings; their order is not a conformance requirement.",
+    "Fieldset error strings name portable error categories for the test adapter; a language binding may map its own errors to them.",
+    "The ordinary-object case remains an object even though it contains type and value properties.",
+    "Production JSON adapters must document numeric limits; these fixtures use portable numeric values."
+  ],
+  "cases": [
+    {
+      "id": "number-integer",
+      "inputJson": "95",
+      "expected": {
+        "jsonType": "number",
+        "format": null
+      }
+    },
+    {
+      "id": "number-fraction",
+      "inputJson": "0.125",
+      "expected": {
+        "jsonType": "number",
+        "format": null
+      }
+    },
+    {
+      "id": "number-zero",
+      "inputJson": "0",
+      "expected": {
+        "jsonType": "number",
+        "format": null
+      }
+    },
+    {
+      "id": "boolean-true",
+      "inputJson": "true",
+      "expected": {
+        "jsonType": "boolean",
+        "format": null
+      }
+    },
+    {
+      "id": "boolean-false",
+      "inputJson": "false",
+      "expected": {
+        "jsonType": "boolean",
+        "format": null
+      }
+    },
+    {
+      "id": "null",
+      "inputJson": "null",
+      "expected": {
+        "jsonType": "null",
+        "format": null
+      }
+    },
+    {
+      "id": "empty-string",
+      "inputJson": "\"\"",
+      "expected": {
+        "jsonType": "string",
+        "format": "text"
+      }
+    },
+    {
+      "id": "plain-text",
+      "inputJson": "\"Passed\"",
+      "expected": {
+        "jsonType": "string",
+        "format": "text"
+      }
+    },
+    {
+      "id": "numeric-string",
+      "inputJson": "\"0095\"",
+      "expected": {
+        "jsonType": "string",
+        "format": "text"
+      }
+    },
+    {
+      "id": "boolean-string",
+      "inputJson": "\"true\"",
+      "expected": {
+        "jsonType": "string",
+        "format": "text"
+      }
+    },
+    {
+      "id": "null-string",
+      "inputJson": "\"null\"",
+      "expected": {
+        "jsonType": "string",
+        "format": "text"
+      }
+    },
+    {
+      "id": "json-looking-string",
+      "inputJson": "\"[1,2]\"",
+      "expected": {
+        "jsonType": "string",
+        "format": "text"
+      }
+    },
+    {
+      "id": "url-https",
+      "inputJson": "\"https://example.com/report/123\"",
+      "expected": {
+        "jsonType": "string",
+        "format": "url"
+      }
+    },
+    {
+      "id": "url-http-local",
+      "inputJson": "\"http://localhost:8080/health\"",
+      "expected": {
+        "jsonType": "string",
+        "format": "url"
+      }
+    },
+    {
+      "id": "url-uppercase",
+      "inputJson": "\"HTTPS://EXAMPLE.COM/Report\"",
+      "expected": {
+        "jsonType": "string",
+        "format": "url"
+      }
+    },
+    {
+      "id": "url-explicit-port",
+      "inputJson": "\"https://example.com:8443/report\"",
+      "expected": {
+        "jsonType": "string",
+        "format": "url"
+      }
+    },
+    {
+      "id": "url-ipv4",
+      "inputJson": "\"http://127.0.0.1/\"",
+      "expected": {
+        "jsonType": "string",
+        "format": "url"
+      }
+    },
+    {
+      "id": "url-ipv6",
+      "inputJson": "\"https://[::1]/\"",
+      "expected": {
+        "jsonType": "string",
+        "format": "url"
+      }
+    },
+    {
+      "id": "url-percent-encoded-path",
+      "inputJson": "\"https://example.com/a%20b?q=a%26b#part\"",
+      "expected": {
+        "jsonType": "string",
+        "format": "url"
+      }
+    },
+    {
+      "id": "url-before-longtext",
+      "inputJson": "\"https://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"",
+      "expected": {
+        "jsonType": "string",
+        "format": "url"
+      }
+    },
+    {
+      "id": "url-missing-scheme",
+      "inputJson": "\"example.com\"",
+      "expected": {
+        "jsonType": "string",
+        "format": "text"
+      }
+    },
+    {
+      "id": "url-relative",
+      "inputJson": "\"/report/123\"",
+      "expected": {
+        "jsonType": "string",
+        "format": "text"
+      }
+    },
+    {
+      "id": "url-javascript-scheme",
+      "inputJson": "\"javascript:alert(1)\"",
+      "expected": {
+        "jsonType": "string",
+        "format": "text"
+      }
+    },
+    {
+      "id": "url-data-scheme",
+      "inputJson": "\"data:text/plain,hello\"",
+      "expected": {
+        "jsonType": "string",
+        "format": "text"
+      }
+    },
+    {
+      "id": "url-userinfo-excluded",
+      "inputJson": "\"https://user@example.com/\"",
+      "expected": {
+        "jsonType": "string",
+        "format": "text"
+      }
+    },
+    {
+      "id": "url-backslash-excluded",
+      "inputJson": "\"https://example.com\\\\report\"",
+      "expected": {
+        "jsonType": "string",
+        "format": "text"
+      }
+    },
+    {
+      "id": "url-whitespace-excluded",
+      "inputJson": "\" https://example.com/ \"",
+      "expected": {
+        "jsonType": "string",
+        "format": "text"
+      }
+    },
+    {
+      "id": "url-invalid-percent-escape",
+      "inputJson": "\"https://example.com/%GG\"",
+      "expected": {
+        "jsonType": "string",
+        "format": "text"
+      }
+    },
+    {
+      "id": "url-port-out-of-range",
+      "inputJson": "\"https://example.com:65536/\"",
+      "expected": {
+        "jsonType": "string",
+        "format": "text"
+      }
+    },
+    {
+      "id": "url-short-numeric-host",
+      "inputJson": "\"https://127.1/\"",
+      "expected": {
+        "jsonType": "string",
+        "format": "text"
+      }
+    },
+    {
+      "id": "url-unicode-outside-core",
+      "inputJson": "\"https://example.com/árvíz\"",
+      "expected": {
+        "jsonType": "string",
+        "format": "text"
+      }
+    },
+    {
+      "id": "url-raw-query-brackets-outside-core",
+      "inputJson": "\"https://example.com/?ids[]=1\"",
+      "expected": {
+        "jsonType": "string",
+        "format": "text"
+      }
+    },
+    {
+      "id": "date",
+      "inputJson": "\"2026-12-16\"",
+      "expected": {
+        "jsonType": "string",
+        "format": "date"
+      }
+    },
+    {
+      "id": "date-valid-leap-day",
+      "inputJson": "\"2024-02-29\"",
+      "expected": {
+        "jsonType": "string",
+        "format": "date"
+      }
+    },
+    {
+      "id": "date-invalid-leap-day",
+      "inputJson": "\"2026-02-29\"",
+      "expected": {
+        "jsonType": "string",
+        "format": "text"
+      }
+    },
+    {
+      "id": "date-invalid-month-day",
+      "inputJson": "\"2026-04-31\"",
+      "expected": {
+        "jsonType": "string",
+        "format": "text"
+      }
+    },
+    {
+      "id": "date-slash-form",
+      "inputJson": "\"12/13/2026\"",
+      "expected": {
+        "jsonType": "string",
+        "format": "text"
+      }
+    },
+    {
+      "id": "date-not-zero-padded",
+      "inputJson": "\"2026-2-9\"",
+      "expected": {
+        "jsonType": "string",
+        "format": "text"
+      }
+    },
+    {
+      "id": "date-year-zero-excluded",
+      "inputJson": "\"0000-01-01\"",
+      "expected": {
+        "jsonType": "string",
+        "format": "text"
+      }
+    },
+    {
+      "id": "date-whitespace-not-trimmed",
+      "inputJson": "\" 2026-12-16 \"",
+      "expected": {
+        "jsonType": "string",
+        "format": "text"
+      }
+    },
+    {
+      "id": "datetime-utc",
+      "inputJson": "\"2026-12-13T13:00:00Z\"",
+      "expected": {
+        "jsonType": "string",
+        "format": "date-time"
+      }
+    },
+    {
+      "id": "datetime-offset",
+      "inputJson": "\"2026-12-13T14:00:00+01:00\"",
+      "expected": {
+        "jsonType": "string",
+        "format": "date-time"
+      }
+    },
+    {
+      "id": "datetime-lowercase-and-fraction",
+      "inputJson": "\"2026-12-13t13:00:00.1234567890z\"",
+      "expected": {
+        "jsonType": "string",
+        "format": "date-time"
+      }
+    },
+    {
+      "id": "datetime-without-offset",
+      "inputJson": "\"2026-12-13T14:00:00\"",
+      "expected": {
+        "jsonType": "string",
+        "format": "text"
+      }
+    },
+    {
+      "id": "datetime-space-separator",
+      "inputJson": "\"2026-12-13 13:00:00Z\"",
+      "expected": {
+        "jsonType": "string",
+        "format": "text"
+      }
+    },
+    {
+      "id": "datetime-leap-second-excluded",
+      "inputJson": "\"2016-12-31T23:59:60Z\"",
+      "expected": {
+        "jsonType": "string",
+        "format": "text"
+      }
+    },
+    {
+      "id": "datetime-minus-zero-offset-excluded",
+      "inputJson": "\"2026-12-13T13:00:00-00:00\"",
+      "expected": {
+        "jsonType": "string",
+        "format": "text"
+      }
+    },
+    {
+      "id": "datetime-hour-24-excluded",
+      "inputJson": "\"2026-12-13T24:00:00Z\"",
+      "expected": {
+        "jsonType": "string",
+        "format": "text"
+      }
+    },
+    {
+      "id": "datetime-offset-out-of-range",
+      "inputJson": "\"2026-12-13T13:00:00+24:00\"",
+      "expected": {
+        "jsonType": "string",
+        "format": "text"
+      }
+    },
+    {
+      "id": "datetime-invalid-date",
+      "inputJson": "\"2026-02-29T13:00:00Z\"",
+      "expected": {
+        "jsonType": "string",
+        "format": "text"
+      }
+    },
+    {
+      "id": "text-255-scalars",
+      "inputJson": "\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"",
+      "expected": {
+        "jsonType": "string",
+        "format": "text"
+      }
+    },
+    {
+      "id": "longtext-256-scalars",
+      "inputJson": "\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"",
+      "expected": {
+        "jsonType": "string",
+        "format": "longtext"
+      }
+    },
+    {
+      "id": "emoji-128-scalars-256-utf16-units",
+      "inputJson": "\"😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀\"",
+      "expected": {
+        "jsonType": "string",
+        "format": "text"
+      }
+    },
+    {
+      "id": "emoji-256-scalars",
+      "inputJson": "\"😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀\"",
+      "expected": {
+        "jsonType": "string",
+        "format": "longtext"
+      }
+    },
+    {
+      "id": "longtext-short-lf",
+      "inputJson": "\"Line one\\nLine two\"",
+      "expected": {
+        "jsonType": "string",
+        "format": "longtext"
+      }
+    },
+    {
+      "id": "longtext-unicode-line-separator",
+      "inputJson": "\"Line one Line two\"",
+      "expected": {
+        "jsonType": "string",
+        "format": "longtext"
+      }
+    },
+    {
+      "id": "notes-short-single-line",
+      "inputJson": "\"The mobile check passed after reducing the initial page download size.\"",
+      "expected": {
+        "jsonType": "string",
+        "format": "text"
+      }
+    },
+    {
+      "id": "mixed-array",
+      "inputJson": "[\"https://example.com/\",32,true]",
+      "expected": {
+        "jsonType": "array",
+        "format": null
+      }
+    },
+    {
+      "id": "empty-array",
+      "inputJson": "[]",
+      "expected": {
+        "jsonType": "array",
+        "format": null
+      }
+    },
+    {
+      "id": "ordinary-object",
+      "inputJson": "{\"type\":\"date\",\"value\":\"2026-12-16\"}",
+      "expected": {
+        "jsonType": "object",
+        "format": null
+      }
+    },
+    {
+      "id": "empty-object",
+      "inputJson": "{}",
+      "expected": {
+        "jsonType": "object",
+        "format": null
+      }
+    },
+    {
+      "id": "email-extension-disabled",
+      "inputJson": "\"person@example.com\"",
+      "expected": {
+        "jsonType": "string",
+        "format": "text"
+      }
+    },
+    {
+      "id": "duration-extension-disabled",
+      "inputJson": "\"PT32M\"",
+      "expected": {
+        "jsonType": "string",
+        "format": "text"
+      }
+    },
+    {
+      "id": "color-extension-disabled",
+      "inputJson": "\"#336699\"",
+      "expected": {
+        "jsonType": "string",
+        "format": "text"
+      }
+    }
+  ],
+  "fieldsetCases": [
+    {
+      "id": "empty-fieldset",
+      "inputJson": "{}",
+      "expected": {
+        "valid": true,
+        "labels": []
+      }
+    },
+    {
+      "id": "distinct-empty-values",
+      "inputJson": "{\"Score\":0,\"Passed\":false,\"Reviewer\":null,\"Text\":\"\",\"Array\":[],\"Object\":{}}",
+      "expected": {
+        "valid": true,
+        "fields": {
+          "Score": {
+            "jsonType": "number",
+            "format": null
+          },
+          "Passed": {
+            "jsonType": "boolean",
+            "format": null
+          },
+          "Reviewer": {
+            "jsonType": "null",
+            "format": null
+          },
+          "Text": {
+            "jsonType": "string",
+            "format": "text"
+          },
+          "Array": {
+            "jsonType": "array",
+            "format": null
+          },
+          "Object": {
+            "jsonType": "object",
+            "format": null
+          }
+        }
+      }
+    },
+    {
+      "id": "numeric-looking-labels",
+      "inputJson": "{\"0\":1,\"01\":2}",
+      "expected": {
+        "valid": true,
+        "labels": [
+          "0",
+          "01"
+        ]
+      }
+    },
+    {
+      "id": "duplicate-label",
+      "inputJson": "{\"A\":1,\"A\":2}",
+      "expected": {
+        "valid": false,
+        "error": "duplicate-name"
+      }
+    },
+    {
+      "id": "duplicate-decoded-label",
+      "inputJson": "{\"A\":1,\"\\u0041\":2}",
+      "expected": {
+        "valid": false,
+        "error": "duplicate-name"
+      }
+    },
+    {
+      "id": "array-is-not-fieldset",
+      "inputJson": "[]",
+      "expected": {
+        "valid": false,
+        "error": "fieldset-not-object"
+      }
+    },
+    {
+      "id": "non-json-number",
+      "inputJson": "{\"Score\":NaN}",
+      "expected": {
+        "valid": false,
+        "error": "invalid-json"
+      }
+    },
+    {
+      "id": "unpaired-surrogate",
+      "inputJson": "{\"Notes\":\"\\uD800\"}",
+      "expected": {
+        "valid": false,
+        "error": "invalid-unicode"
+      }
+    }
+  ]
+}
